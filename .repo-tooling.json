@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.torcato.dev/repo-tooling/schemas/lockfile.json",
+  "version": 4,
+  "record": {
+    "config": {
+      "language": "python",
+      "projectName": "py-common",
+      "projectType": "library"
+    },
+    "writtenBy": "@rtorcato/repo-tooling@6.7.2",
+    "writtenAt": "2026-12-11T00:00:00.000Z"
+  },
+  "rules": {
+    "mcp": {
+      "recommended": []
+    },
+    "exceptions": {
+      "Dependabot": "Monthly grouped minor/patch + major PRs, but no dependabot-automerge workflow: merges stay with Megatron under the hive review gates."
+    }
+  }
+}
