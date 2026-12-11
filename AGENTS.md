@@ -1,0 +1,44 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and humans) working in this repository.
+
+## What this is
+
+`py-common` is a shared Python package of helpers for building CLIs and AI media tools quicker — the Python counterpart to [js-common](https://github.com/rtorcato/js-common). It is in setup: the repo is scaffolded, but no feature code has landed. What goes in first, and how it publishes, is not decided yet.
+
+## Layout
+
+- `src/py_common/` — the package (src layout, typed: ships `py.typed`).
+- `tests/` — pytest suite.
+- `pyproject.toml` — project metadata and all tool config (ruff, mypy, pytest).
+- `uv.lock` — committed lockfile; CI runs with `--locked`.
+- `brand/` — brand-kit banner, social card and favicon sources.
+
+## Commands
+
+Everything runs through [uv](https://docs.astral.sh/uv/). Run these before every commit:
+
+```bash
+uv sync                      # install deps into .venv
+uv run ruff check            # lint
+uv run ruff format --check   # formatting (drop --check to fix)
+uv run mypy                  # strict type check
+uv run pytest                # tests
+```
+
+CI (`.github/workflows/ci.yml`) runs the same four, plus a `ci` gate job.
+
+## Conventions
+
+- Python `>=3.12`. CI tests the floor and the newest stable interpreter.
+- Public code is fully typed; `mypy --strict` must stay green. Don't weaken it with blanket `# type: ignore`.
+- Tool config lives in `pyproject.toml`, not in separate files.
+- Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` …). Reference the issue with `Closes #N`.
+- Every GitHub Action in `.github/workflows/` is pinned to a full commit SHA with a `# vX.Y.Z` comment. Keep it that way; Dependabot bumps them.
+- Don't add dependencies, publishing or release workflows without an approved issue.
+- Never commit secrets or `.env` files.
+
+## Agent files
+
+- `.repo-ai.json` configures the `ai-loop` pipeline (`ciWorkflow: "ci.yml"`).
+- `.repo-tooling.json` records the `repo-tooling` standard for this repo. Run `npx @rtorcato/repo-tooling doctor` to check it.
