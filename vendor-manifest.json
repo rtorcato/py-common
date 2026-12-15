@@ -1,7 +1,8 @@
 {
   "algorithm": "sha256",
   "files": {
-    "htmljson.py": "b13dee45e2bae97a359637cac3912198aa410efbddb2eea701fa47f2017e86d8"
+    "htmljson.py": "b13dee45e2bae97a359637cac3912198aa410efbddb2eea701fa47f2017e86d8",
+    "timecode.py": "f1b5f24e305dba38720cad850acb6b10605bbee0b9301bfc34abb52d758c3bcf"
   },
   "format": 1
 }
