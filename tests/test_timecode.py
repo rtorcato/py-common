@@ -217,3 +217,31 @@ def test_timecode_imports_only_the_standard_library() -> None:
     assert imported
     assert imported <= set(sys.stdlib_module_names)
     assert "py_common" not in imported
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "1" * 400,
+        "1" * 400 + ".5",
+        "1" * 400 + ":00",
+        "9" * 309,
+        "9" * 309 + ":00:00",
+    ],
+)
+def test_parse_rejects_numbers_too_large_for_a_float(text: str) -> None:
+    with pytest.raises(ValueError, match="too large"):
+        parse_timestamp(text)
+
+
+def test_parse_keeps_the_largest_ordinary_values() -> None:
+    assert parse_timestamp("9" * 15) == 999_999_999_999_999.0
+    assert parse_timestamp("0." + "1" * 400) == pytest.approx(0.1111111111111111)
+
+
+@pytest.mark.parametrize("style", ["srt", "vtt"])
+def test_format_rejects_seconds_too_large_for_a_float_of_milliseconds(
+    style: TimestampStyle,
+) -> None:
+    with pytest.raises(ValueError, match="too many seconds"):
+        format_timestamp(1e308, style)
