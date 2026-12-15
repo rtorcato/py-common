@@ -3,7 +3,7 @@
 Standalone on purpose: standard library only, one file. Copy it into your repo from the
 same tag you vendor from, and run it in CI::
 
-    python check_vendored.py --tag v0.1.0 --dir vendor/py_common htmljson.py
+    python check_vendored.py --tag v0.2.0 --dir vendor/py_common htmljson.py
 
 ``FILE`` arguments name the modules you vendor, as paths relative to ``--dir``
 (``htmljson.py``). Exit status:

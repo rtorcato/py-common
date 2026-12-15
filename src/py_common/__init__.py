@@ -1,3 +1,3 @@
 """py-common: Python helpers for building CLIs and AI media tools quicker."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
