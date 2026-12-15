@@ -1,0 +1,29 @@
+{
+    "streams": [
+        {
+            "codec_type": "audio",
+            "sample_rate": "22050",
+            "channels": 1,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "duration": "1.023991",
+            "disposition": {
+                "attached_pic": 0
+            }
+        },
+        {
+            "codec_type": "video",
+            "width": 64,
+            "height": 64,
+            "r_frame_rate": "90000/1",
+            "avg_frame_rate": "0/0",
+            "duration": "1.023989",
+            "disposition": {
+                "attached_pic": 1
+            }
+        }
+    ],
+    "format": {
+        "duration": "1.023991"
+    }
+}
