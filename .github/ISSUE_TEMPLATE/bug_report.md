@@ -26,6 +26,6 @@ labels: bug
 ## Environment
 
 - Package version:
-- Node version (`node -v`):
-- Package manager + version:
+- Python version (`python --version`):
+- uv version (`uv --version`):
 - OS:
