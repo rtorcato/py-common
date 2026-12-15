@@ -15,7 +15,8 @@ The Python counterpart to [js-common](https://github.com/rtorcato/js-common).
 
 > **Status: early.** The repo has seven standard-library-only modules on `main` (`dirs`,
 > `files`, `htmljson`, `media`, `proc`, `text`, `timecode`). It is not published to PyPI.
-> The first tag, `v0.1.0`, contains only `htmljson`. See [ROADMAP.md](ROADMAP.md).
+> The latest tag, `v0.2.0`, has all seven. The first tag, `v0.1.0`, contained only `htmljson`.
+> See [ROADMAP.md](ROADMAP.md).
 
 Not sure you need py-common? [Which package to use instead](docs/docs/use-instead.md) says what to
 use for each job, and when a py-common helper is the better choice.
@@ -26,10 +27,11 @@ Skills and small tools that cannot take a pip dependency copy modules out of py-
 Every module in `src/py_common` (except `__init__.py`) is standard library only and stands
 alone, so a single file can be copied.
 
-> **The first release tag is `v0.1.0`.** It is a git tag only: py-common is not published
+> **The latest release tag is `v0.2.0`**, with all seven modules (`dirs`, `files`, `htmljson`,
+> `media`, `proc`, `text`, `timecode`). It is a git tag only: py-common is not published
 > to PyPI, so vendoring from a tag is the way to use it.
 
-1. **Pin a release tag**, such as `v0.1.0`. Never vendor from `main` or any other branch.
+1. **Pin a release tag**, such as `v0.2.0`. Never vendor from `main` or any other branch.
 2. **Copy the files** from that tag into your repo, for example
    `src/py_common/htmljson.py` to `vendor/py_common/htmljson.py`. Put nothing else in that
    directory, and no `__init__.py`. Copy `scripts/check_vendored.py` from the same tag too.
@@ -37,7 +39,7 @@ alone, so a single file can be copied.
    stands at the tag, which lists the sha256 of every vendorable module:
 
    ```bash
-   python check_vendored.py --tag v0.1.0 --dir vendor/py_common htmljson.py
+   python check_vendored.py --tag v0.2.0 --dir vendor/py_common htmljson.py
    ```
 
    List each module you vendor after the options. The script uses only the standard library

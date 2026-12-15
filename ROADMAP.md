@@ -6,13 +6,20 @@
 - [x] CI with SHA-pinned actions, and Dependabot
 - [x] Agent files, brand-kit assets, community health files
 
-## Next: first modules
+## Done: first modules
 
-What goes in first is waiting on the sound-ai research spike
-([rtorcato/sound-ai#43](https://github.com/rtorcato/sound-ai/issues/43)).
-Candidates are shared helpers for CLIs and AI media tools, mirroring what
-[js-common](https://github.com/rtorcato/js-common) offers on the JavaScript side.
+Seven standard-library-only modules shipped: `dirs`, `files`, `htmljson`, `media`, `proc`,
+`text` and `timecode`. `v0.1.0` contained only `htmljson`; `v0.2.0` has all seven.
+Consumers vendor single files from a release tag and check them with
+`scripts/check_vendored.py`.
+
+## Next: more modules
+
+More shared helpers for CLIs and AI media tools, mirroring what
+[js-common](https://github.com/rtorcato/js-common) offers on the JavaScript side. Each one
+needs an approved issue first.
 
 ## Later: publishing
 
-How and where the package publishes is not decided. No release workflow exists yet.
+py-common is a git tag only. Whether it ever publishes to PyPI is not decided, and no
+release workflow exists.
