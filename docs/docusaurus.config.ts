@@ -161,7 +161,7 @@ const config = async (): Promise<Config> => {
 						value: versionChip(version, `${BASE_URL}changelog`),
 					},
 					{ href: `https://github.com/${REPO}`, label: 'GitHub', position: 'right' },
-									],
+				],
 			},
 			footer: {
 				style: 'dark',
@@ -179,7 +179,7 @@ const config = async (): Promise<Config> => {
 						title: 'Resources',
 						items: [
 							{ label: 'GitHub', href: `https://github.com/${REPO}` },
-														{ label: 'Roadmap', href: `https://github.com/${REPO}/blob/main/ROADMAP.md` },
+							{ label: 'Roadmap', href: `https://github.com/${REPO}/blob/main/ROADMAP.md` },
 						],
 					},
 					{

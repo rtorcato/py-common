@@ -1,7 +1,7 @@
 # Synced from GitHub Releases on build
 docs/changelog.md
 
-# Generated from the Go doc comments on build (scripts/gen-api.sh); index.md is hand-written
+# Generated from the Python source (griffe) on build (scripts/gen-api.sh); index.md is hand-written
 docs/api/*
 !docs/api/index.md
 
