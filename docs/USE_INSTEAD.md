@@ -67,7 +67,7 @@ Areas of js-common that don't map to Python at all, such as DOM events, `.d.ts` 
 
 py-common is not on PyPI, so there is no `pip install`. You copy a module into your repo from a release tag and check it in CI. The steps are in the [README](../README.md#vendoring-a-module).
 
-**Only `htmljson` can be vendored today.** The first tag, `v0.1.0`, contains `htmljson` and nothing else. The other six modules (`dirs`, `files`, `media`, `proc`, `text`, `timecode`) are on `main`, but you must not vendor from `main`. They become vendorable with the next tag.
+**All seven modules can be vendored from `v0.2.0`:** `dirs`, `files`, `htmljson`, `media`, `proc`, `text` and `timecode`. The first tag, `v0.1.0`, contains `htmljson` and nothing else. Never vendor from `main`; pin a tag.
 
 ## Not on this page
 
