@@ -66,7 +66,10 @@ def format_timestamp(seconds: float, style: TimestampStyle = "srt") -> str:
         return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes:02d}:{secs:02d}"
     if style not in ("srt", "vtt"):
         raise ValueError(f"unknown style {style!r}: use 'srt', 'vtt' or 'chapter'")
-    total_ms = int(value * 1000 + 0.5)
+    try:
+        total_ms = int(value * 1000 + 0.5)
+    except OverflowError:
+        raise ValueError(f"too many seconds to format: {seconds!r}") from None
     hours, rest = divmod(total_ms, 3_600_000)
     minutes, rest = divmod(rest, 60_000)
     secs, millis = divmod(rest, 1000)
@@ -80,8 +83,16 @@ def parse_timestamp(text: str) -> float:
     Accepts ``"HH:MM:SS,mmm"``, ``"HH:MM:SS.mmm"``, ``"MM:SS"``, ``"H:MM:SS"`` and
     ``"SS[.fff]"``. A fraction may use ``,`` or ``.``. With colons, every part after the
     first must be below 60. Anything else, including spaces and non-ASCII digits, raises
-    ``ValueError``.
+    ``ValueError``, as does a number too large for a float.
     """
+    try:
+        return _parse(text)
+    except OverflowError:
+        raise ValueError(f"timestamp too large: {text[:40]!r}") from None
+
+
+def _parse(text: str) -> float:
+    """Do the work of ``parse_timestamp``; may raise ``OverflowError`` on absurd input."""
     parts = text.split(":")
     if len(parts) > 3:
         raise ValueError(f"not a timestamp: {text!r}")
