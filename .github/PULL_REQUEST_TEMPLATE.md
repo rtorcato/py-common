@@ -13,11 +13,12 @@
 
 ## Test plan
 
-- [ ] Existing tests pass (`pnpm test`)
+- [ ] Existing tests pass (`uv run pytest`)
 - [ ] New tests added for new behaviour
 
 ## Checklist
 
 - [ ] No debug logging left in production code
 - [ ] No breaking changes (or BREAKING CHANGE footer added to commit)
-- [ ] Lint passes (`pnpm check` / `pnpm lint`)
+- [ ] Lint passes (`uv run ruff check`)
+- [ ] Types check (`uv run mypy`)
