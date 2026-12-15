@@ -6,6 +6,7 @@
     "htmljson.py": "b13dee45e2bae97a359637cac3912198aa410efbddb2eea701fa47f2017e86d8",
     "media.py": "b08d55fe04efa948f4ab7a36651a56007b9eaa2bef331233bf5b34db131d4d95",
     "proc.py": "2690a44695c9f732ddb42bf6a8caf3702cedf42f8c4b4a63043047ad74f0241c",
+    "text.py": "64c21267a34d9bfac23463ecfbe7bbaf904ab1adf32ff929da5f8030bd4d3808",
     "timecode.py": "9a55cdf65a54d630b9a010f97e24b5b79d3ad00b7993d9fe23b90cabae01cf71"
   },
   "format": 1
