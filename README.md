@@ -20,8 +20,8 @@ Skills and small tools that cannot take a pip dependency copy modules out of py-
 Every module in `src/py_common` (except `__init__.py`) is standard library only and stands
 alone, so a single file can be copied.
 
-> **No release tag exists yet.** Vendoring needs one, so there is nothing to pin today.
-> The steps below apply once the first tag is cut.
+> **The first release tag is `v0.1.0`.** It is a git tag only: py-common is not published
+> to PyPI, so vendoring from a tag is the way to use it.
 
 1. **Pin a release tag**, such as `v0.1.0`. Never vendor from `main` or any other branch.
 2. **Copy the files** from that tag into your repo, for example
