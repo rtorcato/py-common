@@ -74,10 +74,40 @@ jobs:
       - name: pytest
         run: uv run --locked pytest
 
+  docs:
+    name: docs build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The docs build generates the API pages from the Python source (griffe). uv is not set up
+      # here on purpose: the deploy workflow does not set it up either, so this job exercises the
+      # same path (docs/scripts/gen-api.sh falls back to `pipx run uv`).
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: install
+        run: pnpm install --frozen-lockfile
+
+      - name: typecheck
+        run: pnpm --filter @rtorcato/py-common-docs typecheck
+
+      - name: build
+        env:
+          # Lifts the unauthenticated GitHub API rate limit for the version/changelog lookups.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm --filter @rtorcato/py-common-docs build
+
   ci:
     name: ci
     runs-on: ubuntu-latest
-    needs: [lint, typecheck, test]
+    needs: [lint, typecheck, test, docs]
     if: always()
     permissions: {}
     steps:

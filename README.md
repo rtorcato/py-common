@@ -11,12 +11,14 @@ Python helpers for building CLIs and AI media tools quicker.
 
 The Python counterpart to [js-common](https://github.com/rtorcato/js-common).
 
+**Docs:** [docs.torcato.dev/py-common](https://docs.torcato.dev/py-common/)
+
 > **Status: early.** The repo has seven standard-library-only modules on `main` (`dirs`,
 > `files`, `htmljson`, `media`, `proc`, `text`, `timecode`). It is not published to PyPI.
 > The latest tag, `v0.2.0`, has all seven. The first tag, `v0.1.0`, contained only `htmljson`.
 > See [ROADMAP.md](ROADMAP.md).
 
-Not sure you need py-common? [Which package to use instead](docs/USE_INSTEAD.md) says what to
+Not sure you need py-common? [Which package to use instead](docs/docs/use-instead.md) says what to
 use for each job, and when a py-common helper is the better choice.
 
 ## Vendoring a module
