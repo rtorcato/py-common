@@ -9,6 +9,8 @@ Guidance for AI coding agents (and humans) working in this repository.
 ## Layout
 
 - `src/py_common/` — the package (src layout, typed: ships `py.typed`).
+- `vendor-manifest.json` — sha256 of every vendorable module. After changing anything in `src/py_common`, run `uv run python scripts/gen_vendor_manifest.py` and commit the result; a test fails otherwise.
+- `scripts/` — `gen_vendor_manifest.py` (regenerates the manifest) and `check_vendored.py` (standard library only; consumers copy it from a tag and run it in their CI).
 - `tests/` — pytest suite.
 - `pyproject.toml` — project metadata and all tool config (ruff, mypy, pytest).
 - `uv.lock` — committed lockfile; CI runs with `--locked`.
