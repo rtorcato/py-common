@@ -1,6 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
+    "dirs.py": "f297acef692d2c6d1a5386d84b889464372abbf7b45b1afe0efa69c660fec567",
     "files.py": "b35bce61bbba3b6794e6d89e93c496dbb45a8c9d97128a00464b23e0538aeb81",
     "htmljson.py": "b13dee45e2bae97a359637cac3912198aa410efbddb2eea701fa47f2017e86d8",
     "media.py": "b08d55fe04efa948f4ab7a36651a56007b9eaa2bef331233bf5b34db131d4d95",
