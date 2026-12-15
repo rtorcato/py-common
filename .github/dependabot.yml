@@ -33,3 +33,14 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+
+  # The docs site (docs/) is the only Node project; the Python package has no npm deps.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    assignees:
+      - "rtorcato"
+    commit-message:
+      prefix: chore
+      include: scope
