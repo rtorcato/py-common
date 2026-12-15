@@ -33,7 +33,8 @@ FETCH_TIMEOUT_SECONDS = 15
 MAX_MANIFEST_BYTES = 1_000_000
 
 # A release tag: v1.2.3, optionally with a prerelease such as v1.2.3-rc.1.
-TAG_PATTERN = re.compile(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?")
+# ASCII digits only: ``\d`` would also match digits from other scripts.
+TAG_PATTERN = re.compile(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?")
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
@@ -90,7 +91,7 @@ def fetch_manifest(tag: str) -> str:
     try:
         with urllib.request.urlopen(url, timeout=FETCH_TIMEOUT_SECONDS) as response:
             body: bytes = response.read(MAX_MANIFEST_BYTES + 1)
-    except (urllib.error.URLError, TimeoutError) as error:
+    except (urllib.error.URLError, TimeoutError, ValueError) as error:
         raise CheckError(f"could not fetch the manifest for {tag} from {url}: {error}") from error
     if len(body) > MAX_MANIFEST_BYTES:
         raise CheckError(f"manifest at {url} is too large")
