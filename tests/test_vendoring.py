@@ -197,7 +197,20 @@ def test_checks_nested_files(consumer: Path) -> None:
 
 @pytest.mark.parametrize(
     "pin",
-    ["main", "master", "develop", "HEAD", "feature/x", "v1", "v1.2", "1.2.3", "v1.2.3/x", ""],
+    [
+        "main",
+        "master",
+        "develop",
+        "HEAD",
+        "feature/x",
+        "v1",
+        "v1.2",
+        "1.2.3",
+        "v1.2.3/x",
+        "",
+        "v\u0661.\u0662.\u0663",  # Arabic-Indic digits
+        "v1.2.\uff13",  # fullwidth digit
+    ],
 )
 def test_refuses_branches_and_other_non_tags(consumer: Path, pin: str) -> None:
     result = run_check(consumer, "htmljson.py", tag=pin)
@@ -284,3 +297,35 @@ def test_fetch_failure_is_a_check_error(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(check.urllib.request, "urlopen", failing_urlopen)
     with pytest.raises(check.CheckError):
         check.fetch_manifest(TAG)
+
+
+def test_non_ascii_digit_pin_is_refused_with_exit_2(consumer: Path) -> None:
+    (consumer / "manifest.json").unlink()
+    result = run_check(consumer, "htmljson.py", tag="v\u0661.\u0662.\u0663")
+    assert result.returncode == 2
+    assert "refusing pin" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "error", [UnicodeEncodeError("ascii", "x", 0, 1, "bad"), ValueError("bad")]
+)
+def test_encoding_error_around_the_fetch_is_a_check_error(
+    monkeypatch: pytest.MonkeyPatch, error: ValueError
+) -> None:
+    def failing_urlopen(url: str, timeout: float) -> FakeResponse:
+        raise error
+
+    monkeypatch.setattr(check.urllib.request, "urlopen", failing_urlopen)
+    with pytest.raises(check.CheckError):
+        check.fetch_manifest(TAG)
+
+
+def test_run_exits_2_when_the_fetch_hits_an_encoding_error(
+    consumer: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def failing_urlopen(url: str, timeout: float) -> FakeResponse:
+        raise UnicodeEncodeError("ascii", "x", 0, 1, "bad")
+
+    monkeypatch.setattr(check.urllib.request, "urlopen", failing_urlopen)
+    argv = ["--tag", TAG, "--dir", str(consumer), "htmljson.py"]
+    assert check.run(argv) == 2
