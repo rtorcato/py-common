@@ -1,0 +1,55 @@
+{
+  "name": "@rtorcato/py-common-docs",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "gen:api": "bash scripts/gen-api.sh",
+    "sync-changelog": "CHANGELOG_TARGET=docs/changelog.md node scripts/sync-changelog.mjs",
+    "prepare-docs": "pnpm run gen:api && pnpm run sync-changelog",
+    "start": "pnpm run prepare-docs && docusaurus start",
+    "dev": "pnpm run prepare-docs && docusaurus start",
+    "build": "pnpm run prepare-docs && docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/preset-classic": "^3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.2",
+    "@mdx-js/react": "^3.1.0",
+    "@rtorcato/shared-docs": "^1.23.1",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/tsconfig": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
+    "@types/react": "^19.0.0",
+    "typescript": "~7.0.2"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rtorcato/py-common.git",
+    "directory": "docs"
+  }
+}

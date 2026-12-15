@@ -1,0 +1,38 @@
+name: Deploy docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      # The API pages are generated from the Python source, so a code change can change them.
+      - 'src/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/docs.yml'
+    # A new version tag updates the version chip and the changelog page.
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # https://docs.torcato.dev/py-common/
+  # Pinned to a tag, never @main: this job hands over the Cloudflare secrets.
+  cloudflare:
+    permissions:
+      contents: read
+    uses: rtorcato/repo-tooling/.github/workflows/docs-deploy-cloudflare.yml@863492b9f3b85c60085a8435b372990ffc755b68 # v6.1.1
+    with:
+      build-filter: '@rtorcato/py-common-docs'
+      build-output: docs/build
+      worker-name: py-common-docs
+      base-path: /py-common/
+      route: docs.torcato.dev/py-common/*
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

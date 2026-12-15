@@ -1,0 +1,120 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: the mobile drawer must beat Infima's transform */
+/* Site theme: the shared design tokens + this project's accent. */
+@import "./_jt-tokens.css";
+@import "./theme.css";
+
+:root {
+	--ifm-color-primary: #726520;
+	--jt-accent: #726520;
+}
+
+html[data-theme="dark"] {
+	--ifm-color-primary: #fde047;
+	--jt-accent: #fde047;
+}
+
+/* Mobile drawer: one flat menu (see src/theme/Navbar/MobileSidebar). */
+.navbar-sidebar__items,
+.navbar-sidebar__items.navbar-sidebar__items--show-secondary {
+	transform: translate3d(0, 0, 0) !important;
+}
+.navbar-sidebar__items > .navbar-sidebar__item:nth-child(2),
+.navbar-sidebar__back {
+	display: none !important;
+}
+.jt-mobile-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 0;
+	margin: 0;
+	list-style: none;
+}
+.jt-mobile-menu__link {
+	display: block;
+	padding: 12px 14px;
+	border-radius: 8px;
+	color: var(--jt-heading);
+	font-weight: 600;
+	font-size: 15px;
+	text-decoration: none;
+}
+.jt-mobile-menu__link:hover,
+.jt-mobile-menu__link:focus-visible {
+	background: var(--jt-surface2);
+	color: var(--jt-heading);
+	text-decoration: none;
+}
+.jt-mobile-menu__link--active {
+	background: var(--jt-accent-soft);
+	color: var(--jt-accent);
+}
+.jt-mobile-menu__external::after {
+	content: " ↗";
+	color: var(--jt-faint);
+	font-weight: 400;
+}
+
+/* API reference (docs/scripts/gen_api.py): the module path and a kind badge under each name. */
+.jt-api-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	color: var(--jt-muted);
+	font-size: 13px;
+}
+.jt-api-meta code {
+	background: none;
+	border: 0;
+	padding: 0;
+	color: var(--jt-muted);
+}
+.jt-api-badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--jt-accent-soft);
+	color: var(--jt-accent);
+	font-size: 12px;
+	font-weight: 600;
+}
+/* A heading that is a name, not code in a box. */
+.markdown h2 > code {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: inherit;
+}
+
+/* Phones: the API tables stack. Name and type share a line, the default sits below it. */
+@media (max-width: 600px) {
+	[class*="docs-doc-id-api/"] article table,
+	[class*="docs-doc-id-api/"] article table tbody,
+	[class*="docs-doc-id-api/"] article table tr,
+	[class*="docs-doc-id-api/"] article table td {
+		display: block !important;
+		width: auto;
+	}
+	[class*="docs-doc-id-api/"] article table thead {
+		display: none !important;
+	}
+	[class*="docs-doc-id-api/"] article table tr {
+		padding: 10px 14px;
+	}
+	[class*="docs-doc-id-api/"] article table td {
+		padding: 0 !important;
+		border: 0 !important;
+	}
+	[class*="docs-doc-id-api/"] article table td:nth-child(-n + 2) {
+		display: inline !important;
+		margin-right: 8px;
+	}
+	[class*="docs-doc-id-api/"] article table td:nth-child(3) {
+		margin-top: 4px;
+	}
+	[class*="docs-doc-id-api/"] article table td:nth-child(3)::before {
+		content: "Default: ";
+		color: var(--jt-muted);
+	}
+}

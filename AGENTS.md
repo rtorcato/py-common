@@ -14,6 +14,7 @@ Guidance for AI coding agents (and humans) working in this repository.
 - `tests/` — pytest suite.
 - `pyproject.toml` — project metadata and all tool config (ruff, mypy, pytest).
 - `uv.lock` — committed lockfile; CI runs with `--locked`.
+- `docs/` — the Docusaurus docs site (https://docs.torcato.dev/py-common/), the only Node project; `pyproject.toml` and the Python CI jobs ignore it. The API pages are generated from `src/py_common` with griffe on every docs build (`pnpm --filter @rtorcato/py-common-docs build`, which needs uv), so don't hand-edit `docs/docs/api/` except `index.md`. `docs/docs/use-instead.md` is the one source of the "which package to use instead" page.
 - `brand/` — brand-kit banner, social card and favicon sources.
 
 ## Commands

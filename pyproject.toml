@@ -25,6 +25,10 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.9",
 ]
+# Only the docs site needs this (docs/scripts/gen_api.py); the package itself has no dependencies.
+docs = [
+    "griffe>=1.5",
+]
 
 [tool.ruff]
 line-length = 100

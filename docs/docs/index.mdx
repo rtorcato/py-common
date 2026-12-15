@@ -1,0 +1,111 @@
+---
+title: py-common
+description: Python helpers for building CLIs and AI media tools quicker. Standard library only, one file per module.
+slug: /
+sidebar_position: 0
+---
+
+import SitePills from '@site/src/components/SitePills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+# py-common
+
+Python helpers for building CLIs and AI media tools quicker: the Python counterpart to
+[js-common](https://docs.torcato.dev/js-common/). Each module is a single file you copy
+into your repo, so it works where nothing can be installed, such as a skill that has to
+run with the standard library alone.
+
+<SitePills />
+
+<FeatureGrid>
+  <FeatureCard icon="package" title="One file per module">
+    Copy `text.py` on its own. Nothing imports another py-common module, so a single file is all you take.
+  </FeatureCard>
+  <FeatureCard icon="layers" title="Standard library only">
+    No dependencies and nothing to install, which is the point. Python 3.12 or later.
+  </FeatureCard>
+  <FeatureCard icon="shield" title="Checked copies">
+    A manifest lists the sha256 of every module, and a script fails your CI when a vendored copy has changed.
+  </FeatureCard>
+  <FeatureCard icon="check" title="Typed and tested">
+    Fully typed, `mypy --strict` clean, and tested on the oldest and newest supported Python.
+  </FeatureCard>
+</FeatureGrid>
+
+:::info Pre-1.0
+py-common is not on PyPI, and the API can change between minor versions until 1.0. Not sure you need it?
+[Which package to use instead](./use-instead.md) says what to reach for first. See the
+[roadmap](https://github.com/rtorcato/py-common/blob/main/ROADMAP.md) for what is planned.
+:::
+
+## Install
+
+py-common is vendored, not installed. Pin a release tag, copy the files you need from it, and
+check them in CI. Never vendor from `main` or any other branch. Requires Python 3.12 or later.
+
+**1. Copy the files** from the `v0.2.0` tag into your repo. Put nothing else in that
+directory, and no `__init__.py`. Copy `scripts/check_vendored.py` from the same tag too.
+
+```bash title="copy a module"
+mkdir -p vendor/py_common
+curl -fsSL -o vendor/py_common/text.py \
+  https://raw.githubusercontent.com/rtorcato/py-common/v0.2.0/src/py_common/text.py
+curl -fsSL -o check_vendored.py \
+  https://raw.githubusercontent.com/rtorcato/py-common/v0.2.0/scripts/check_vendored.py
+```
+
+**2. Run the check in your CI.** It compares your copies with `vendor-manifest.json` as it
+stands at the tag, and exits non-zero, naming the file, when a copy is `CHANGED`, `MISSING` or
+`UNLISTED`. List each module you vendor after the options.
+
+```bash title="check the copies"
+python check_vendored.py --tag v0.2.0 --dir vendor/py_common text.py
+```
+
+To upgrade, change the tag, copy the new files and run the check again. Do not edit a vendored
+file: change it in py-common and take a new tag. Keep line endings as they are, because the
+hashes are over the raw bytes.
+
+## Quick example
+
+Slugs, shortened titles and subtitle timestamps, with a file write that never leaves half a file
+behind. `slugify` also folds accents: `é` becomes `e`.
+
+```python title="episode.py"
+from py_common.files import atomic_write_text
+from py_common.text import slugify, truncate
+from py_common.timecode import format_timestamp
+
+title = "Épisode 12: Café — the “final” cut!"
+
+print(slugify(title))                     # episode-12-cafe-the-final-cut
+print(truncate("A very long title", 12))  # A very long…
+print(format_timestamp(3723.456))         # 01:02:03,456
+
+atomic_write_text("episode.srt", "1\n00:00:00,000 --> 00:00:02,500\nHello\n")
+```
+
+Imports here are `py_common.<module>`, as in the repo. In a vendored copy, import from wherever you
+put the files.
+
+## Modules
+
+| Module | What it does |
+|---|---|
+| [`dirs`](./api/dirs.md) | `cache_dir`: the per-user cache folder, following the XDG rules |
+| [`files`](./api/files.md) | `atomic_write_text`, `atomic_write_bytes` and `atomic_path`: writes that never leave half a file |
+| [`htmljson`](./api/htmljson.md) | `script_json`: a Python value as JSON that is safe inside a `<script>` tag |
+| [`media`](./api/media.md) | `probe` and `parse_probe`: duration, size and audio format from ffprobe |
+| [`proc`](./api/proc.md) | `run` and `need`: run a command-line tool and fail with one clear error |
+| [`text`](./api/text.md) | `slugify`, `truncate`, `mask` and `plural` |
+| [`timecode`](./api/timecode.md) | `format_elapsed`, `format_timestamp` and `parse_timestamp` |
+
+## Next steps
+
+<NextSteps
+  items={[
+    { to: '/api', title: 'API reference', description: 'Every module, with signatures and source.', icon: 'code' },
+    { to: '/use-instead', title: 'Which package to use instead', description: 'What to reach for first, and when a py-common helper is better.', icon: 'book' },
+  ]}
+/>
