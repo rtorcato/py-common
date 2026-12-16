@@ -14,7 +14,7 @@ import { type ReactElement, useEffect, useRef } from 'react'
  * swizzle, so each link tap clicks `.navbar-sidebar__close` on the next tick.
  */
 const ITEMS: Array<{ label: string; to?: string; href?: string }> = [
-	{ label: 'Docs', to: '/' },
+	{ label: 'Docs', to: '/docs' },
 	{ label: 'API', to: '/api' },
 	{ label: 'Changelog', to: '/changelog' },
 	{ label: 'GitHub', href: 'https://github.com/rtorcato/py-common' },
