@@ -4,7 +4,7 @@ Guidance for AI coding agents (and humans) working in this repository.
 
 ## What this is
 
-`py-common` is a shared Python package of helpers for building CLIs and AI media tools quicker — the Python counterpart to [js-common](https://github.com/rtorcato/js-common). It is in setup: the repo is scaffolded, but no feature code has landed. What goes in first, and how it publishes, is not decided yet.
+`py-common` is a shared Python package of helpers for building CLIs and AI media tools quicker — the Python counterpart to [js-common](https://github.com/rtorcato/js-common). It holds seven standard-library-only modules in `src/py_common/`. Releases are git tags only (latest `v0.2.0`); it is not published to PyPI. Consumers vendor modules by copying them and verifying with `scripts/check_vendored.py` against `vendor-manifest.json`. The Python floor is 3.12.
 
 ## Layout
 
