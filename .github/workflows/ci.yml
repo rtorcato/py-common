@@ -116,4 +116,6 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "$RESULTS"
-          [[ " $RESULTS " != *" failure "* && " $RESULTS " != *" cancelled "* && " $RESULTS " != *" skipped "* ]]
+          for result in $RESULTS; do
+            [[ $result == success ]] || exit 1
+          done
